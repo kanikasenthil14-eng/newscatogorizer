@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>News Categorizer – Home</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #000; color: #fff; display: flex; min-height: 100vh; }
+    .sidebar { width: 200px; background: #111; padding: 30px 16px; display: flex; flex-direction: column; gap: 8px; position: fixed; top: 0; left: 0; height: 100vh; }
+    .sidebar h2 { color: #4da6ff; font-size: 15px; margin: 0 0 16px; }
+    .sidebar a { display: block; padding: 10px 12px; color: #ccc; text-decoration: none; border-radius: 6px; font-size: 14px; }
+    .sidebar a:hover, .sidebar a.active { background: #4da6ff; color: #000; font-weight: bold; }
+    .main { margin-left: 200px; padding: 40px 40px; max-width: 900px; width: 100%; }
+    h1 { color: #fff; margin-bottom: 6px; }
+    p.subtitle { color: #aaa; margin-bottom: 32px; font-size: 15px; }
+    .cards { display: flex; gap: 20px; flex-wrap: wrap; }
+    .card { background: #1a1a1a; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.5); padding: 28px 24px; flex: 1; min-width: 180px; text-decoration: none; color: inherit; transition: box-shadow 0.2s; border-top: 5px solid #4da6ff; }
+    .card:hover { box-shadow: 0 6px 18px rgba(0,0,0,.7); }
+    .card .icon { font-size: 36px; margin-bottom: 12px; }
+    .card h2 { margin: 0 0 8px; color: #4da6ff; font-size: 18px; }
+    .card p { margin: 0; color: #aaa; font-size: 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>📰 News App</h2>
+    <a href="{% url 'home' %}" class="active">🏠 Home</a>
+    <a href="{% url 'article_form' %}">➕ Save Article</a>
+    <a href="{% url 'browse' %}">🔎 Browse</a>
+    <a href="{% url 'stats' %}">📊 Stats</a>
+  </div>
+
+  <div class="main">
+    <h1>📰 Your Digital News Notebook</h1>
+    <p class="subtitle">Save and organize news articles digitally — no more manual cutting and filing. Articles are auto-categorized by keyword, you can override the category, and related articles are suggested automatically.</p>
+
+    <div class="cards">
+      <a class="card" href="{% url 'article_form' %}">
+        <div class="icon">➕</div>
+        <h2>Save Article</h2>
+        <p>Paste a news article to save it. It's auto-categorized instantly, or you can set your own category.</p>
+      </a>
+
+      <a class="card" href="{% url 'browse' %}">
+        <div class="icon">🔎</div>
+        <h2>Browse by Category</h2>
+        <p>Select a category and view all articles that belong to it.</p>
+      </a>
+
+      <a class="card" href="{% url 'stats' %}">
+        <div class="icon">📊</div>
+        <h2>Stats</h2>
+        <p>See the total number of articles in each category with a visual breakdown.</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

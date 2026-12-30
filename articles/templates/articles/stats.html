@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Article Stats</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #000; color: #fff; display: flex; min-height: 100vh; }
+    .sidebar { width: 200px; background: #111; padding: 30px 16px; display: flex; flex-direction: column; gap: 8px; position: fixed; top: 0; left: 0; height: 100vh; }
+    .sidebar h2 { color: #4da6ff; font-size: 15px; margin: 0 0 16px; }
+    .sidebar a { display: block; padding: 10px 12px; color: #ccc; text-decoration: none; border-radius: 6px; font-size: 14px; }
+    .sidebar a:hover, .sidebar a.active { background: #4da6ff; color: #000; font-weight: bold; }
+    .main { margin-left: 200px; padding: 40px 40px; max-width: 800px; width: 100%; }
+    h1 { color: #fff; }
+    .stats-card { background: #1a1a1a; padding: 20px 24px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th { text-align: left; padding: 10px 12px; background: #4da6ff; color: #000; font-size: 14px; font-weight: bold; }
+    td { padding: 10px 12px; border-bottom: 1px solid #333; font-size: 14px; color: #ddd; }
+    tr:last-child td { border-bottom: none; }
+    .bar-wrap { background: #333; border-radius: 4px; height: 14px; width: 100%; }
+    .bar { background: #4da6ff; height: 14px; border-radius: 4px; }
+    .total-row td { font-weight: bold; background: #111; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>📰 News App</h2>
+    <a href="{% url 'home' %}">🏠 Home</a>
+    <a href="{% url 'article_form' %}">➕ Save Article</a>
+    <a href="{% url 'browse' %}">🔎 Browse</a>
+    <a href="{% url 'stats' %}" class="active">📊 Stats</a>
+  </div>
+
+  <div class="main">
+    <h1>📊 Article Statistics</h1>
+
+    <div class="stats-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Count</th>
+            <th>Distribution</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in data %}
+          {% if row.count > 0 %}
+          <tr>
+            <td>{{ row.category|capfirst }}</td>
+            <td>{{ row.count }}</td>
+            <td>
+              {% if total > 0 %}
+                <div class="bar-wrap">
+                  <div class="bar" style="width: {% widthratio row.count total 100 %}%"></div>
+                </div>
+              {% endif %}
+            </td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+          <tr class="total-row">
+            <td>Total</td>
+            <td>{{ total }}</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
